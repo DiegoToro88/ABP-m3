@@ -7,32 +7,41 @@
 </head>
 <body>
     <script>
-        let num1 = Number(prompt("Por favor, ingrese un número: "));
-        let num2 = Number(prompt("Por favor, ingrese otro número: "));
-        let opMatematica = prompt("Por favor, escoja qué operación desea realizar:\n"+"1. Sumar\n"+"2. Restar\n"+"3. Multiplicar\n"+"4. Dividir");
+        //FUncion para pedir qué operacion quiere realizar.
+        function escogerOp() {
+            return Number(prompt("Por favor, escoja el número de la operación que desea realizar:\n"+"1. Sumar\n"+"2. Restar\n"+"3. Multiplicar\n"+"4. Dividir"));
+        }
 
+        function realizarOperacion (num1, num2, opMatematica) {
         switch (opMatematica) {
-            case "1":
-                let suma = num1 + num2
-                alert("El resultado es: " + suma);
+            case 1:
+                alert("El resultado es: " + (num1 + num2));
                 break;
-            case "2":
-                let resta = num1 - num2
-                alert("El resultado es: " + resta);
+            case 2:
+                alert("El resultado es: " + (num1 - num2));
                 break;
-            case "3":
-                let multiplicacion = num1 * num2
-                alert("El resultado es: " + multiplicacion);
+            case 3:
+                alert("El resultado es: " + (num1 * num2));
                 break;
-            case "4":
-                if (num2 == 0){
+            case 4:
+                if (num2 === 0){
                     alert("No se puede dividir un numero entre 0")
                 }else {
-                    let division = num1 / num2
-                alert("El resultado es: " + division);
+                alert("El resultado es: " + (num1 / num2));
                 } break;
         }
-    
+        };
+
+        let num1 = Number(prompt("Por favor, ingrese un número: "));
+        let num2 = Number(prompt("Por favor, ingrese otro número: "));
+        let opMatematica = escogerOp();
+
+        while (isNaN(opMatematica) || opMatematica < 1 || opMatematica > 4) {
+            alert("Opción ingresada no válida. Por favor, ingrese una de las opciones de la lista");
+            opMatematica = escogerOp();
+        };
+        realizarOperacion(num1, num2, opMatematica);
+
     </script>
 </body>
 </html>
